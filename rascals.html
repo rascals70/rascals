@@ -244,7 +244,8 @@ function evLoad(){
     var arr=Object.keys(byId).map(function(k){return byId[k];});
     arr=arr.filter(function(e){return !e.hidden;});
     arr.forEach(function(e){if(!e.tod)e.tod="morning";});
-    arr=applyOverrides(arr).sort(evSort);
+    var _hid={};EMBEDDED.forEach(function(e){if(e.hidden)_hid[e.id]=1;});
+    arr=applyOverrides(arr).filter(function(e){return !e.hidden&&!_hid[e.id];}).sort(evSort);
     return arr;
   }
   fetch(FB+"/events.json?nocache="+Date.now(),{cache:"no-store"})
